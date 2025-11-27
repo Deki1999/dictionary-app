@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Dictionary App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Simple dictionary app using a free API. Search words and see definitions, examples and synonyms."
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <h1>Dictionary<span class="accent">App</span></h1>
+        <p class="subtitle">
+          Type an English word to see definitions, examples and synonyms.
+        </p>
+      </header>
+
+      <main>
+        <form id="searchForm" class="search">
+          <input
+            id="query"
+            type="text"
+            placeholder="e.g. focus, javascript, ocean..."
+            autocomplete="off"
+            required
+          />
+          <button type="submit">Search</button>
+        </form>
+
+        <p id="message" class="message"></p>
+
+        <section id="resultCard" class="card hidden">
+          <header class="word-header">
+            <div>
+              <h2 id="wordText"></h2>
+              <p id="phonetic" class="phonetic"></p>
+            </div>
+            <button
+              type="button"
+              id="playAudio"
+              class="icon-btn"
+              aria-label="Play pronunciation"
+            >
+              🔊
+            </button>
+          </header>
+
+          <p id="partOfSpeech" class="muted"></p>
+
+          <div class="block">
+            <h3>Definition</h3>
+            <p id="definition"></p>
+          </div>
+
+          <div class="block">
+            <h3>Example</h3>
+            <p id="example" class="muted"></p>
+          </div>
+
+          <div class="block" id="synonymsBlock">
+            <h3>Synonyms</h3>
+            <div id="synonyms" class="chips"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p class="muted">
+          Data from
+          <a href="https://dictionaryapi.dev/" target="_blank" rel="noreferrer"
+            >Free Dictionary API</a
+          >. Built with vanilla JS.
+        </p>
+      </footer>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
